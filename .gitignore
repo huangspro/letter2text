@@ -179,8 +179,6 @@ clearml_cache/
 
 # Dataset directories
 data/
-dataset/
-datasets/
 raw_data/
 processed_data/
 preprocessed_data/
