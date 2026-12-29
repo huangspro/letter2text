@@ -23,7 +23,7 @@ class TextDataset(Dataset[tuple[str, str]]):
         return len(self.targets)
 
     def __getitem__(self, index: int) -> tuple[str, str]:
-        return self.sources[index], self.targets[index]
+        return pinyin.process(self.sources[index]), self.targets[index]
 
     def load(self, path: str) -> None:
         """Load clean target lines and generate noisy input text."""
@@ -36,6 +36,5 @@ class TextDataset(Dataset[tuple[str, str]]):
                 if not sentence:
                     continue
 
-                source: str = pinyin.process(sentence)
-                self.sources.append(source)
+                self.sources.append(sentence)
                 self.targets.append(sentence)
