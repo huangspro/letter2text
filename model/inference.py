@@ -44,9 +44,7 @@ def generate_text(
         output: str = generate_text(model, "nihaozhongguo")
     """
 
-    requested_length: int = (
-        model.max_seq_len if max_length is None else max_length
-    )
+    requested_length: int = model.max_seq_len if max_length is None else max_length
     limit: int = min(requested_length, model.max_seq_len)
     if limit < 2:
         raise ValueError("max_length must be at least 2.")
@@ -54,9 +52,7 @@ def generate_text(
     source_ids: list[int] = tokenizer.encode(text)[: limit - 1]
     source_ids.append(tokenizer.eos_id)
     device: torch.device = next(model.parameters()).device
-    source: Tensor = torch.tensor(
-        [source_ids], dtype=torch.long, device=device
-    )
+    source: Tensor = torch.tensor([source_ids], dtype=torch.long, device=device)
     decoder_input: Tensor = torch.tensor(
         [[tokenizer.bos_id]], dtype=torch.long, device=device
     )

@@ -113,7 +113,9 @@ def main() -> None:
     print(f"Training samples: {len(train_data)} | Testing samples: {len(test_data)}")
     print(f"Trainable parameters: {count_parameters(model):,}")
 
-    progress = tqdm(range(int(config.get("training.epochs"))), desc="Training", unit="epoch")
+    progress = tqdm(
+        range(int(config.get("training.epochs"))), desc="Training", unit="epoch"
+    )
 
     for epoch in progress:
         train_loss = run_epoch(model, train_loader, criterion, optimizer)
@@ -122,8 +124,9 @@ def main() -> None:
         MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
         torch.save(model, MODEL_PATH)
 
-        progress.set_postfix(train_loss=f"{train_loss:.4f}", test_loss=f"{test_loss:.4f}")
-
+        progress.set_postfix(
+            train_loss=f"{train_loss:.4f}", test_loss=f"{test_loss:.4f}"
+        )
 
     model.eval()
     sample = "xiaominghengaoxing"
