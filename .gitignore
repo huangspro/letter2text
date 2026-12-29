@@ -1,0 +1,469 @@
+
+# ============================================================
+# Python + PyTorch Deep Learning Project .gitignore
+# ============================================================
+
+
+# ------------------------------------------------------------
+# 1. Python Cache & Compiled Files
+# ------------------------------------------------------------
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+*.dll
+*.egg
+*.egg-info/
+.eggs/
+build/
+dist/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.manifest
+*.spec
+
+
+# ------------------------------------------------------------
+# 2. Python Environments
+# ------------------------------------------------------------
+
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+env/
+ENV/
+virtualenv/
+.python-version
+pyvenv.cfg
+
+
+# ------------------------------------------------------------
+# 3. Python Package & Dependency Managers
+# ------------------------------------------------------------
+
+# Poetry
+poetry.lock
+
+# Pipenv
+Pipfile.lock
+
+# PDM
+.pdm-python
+.pdm-build/
+pdm.lock
+
+# Conda
+.conda/
+conda-meta/
+
+# uv
+.uv/
+uv.lock
+
+# pip
+pip-log.txt
+pip-delete-this-directory.txt
+
+
+# ------------------------------------------------------------
+# 4. PyTorch Model Weights & Checkpoints
+# ------------------------------------------------------------
+
+# Model weights
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.model
+*.safetensors
+
+# TorchScript
+*.torchscript
+*.jit
+
+# ONNX
+*.onnx
+
+# TensorRT
+*.engine
+*.plan
+
+# Checkpoints
+checkpoints/
+checkpoint/
+ckpt/
+weights/
+pretrained/
+pretrained_models/
+
+# PyTorch Lightning
+lightning_logs/
+*.ckpt
+
+# Distributed training
+distributed_checkpoints/
+fsdp_checkpoints/
+deepspeed_checkpoints/
+
+
+# ------------------------------------------------------------
+# 5. Deep Learning Training Outputs
+# ------------------------------------------------------------
+
+runs/
+outputs/
+output/
+results/
+experiments/
+experiment/
+logs/
+log/
+training_logs/
+train_logs/
+eval_logs/
+inference_outputs/
+predictions/
+
+# Training artifacts
+*.log
+*.out
+*.err
+*.trace
+*.prof
+*.profraw
+
+# TensorBoard
+events.out.tfevents.*
+tensorboard/
+tensorboard_logs/
+
+
+# ------------------------------------------------------------
+# 6. Experiment Tracking
+# ------------------------------------------------------------
+
+# Weights & Biases
+wandb/
+wandb-metadata.json
+
+# MLflow
+mlruns/
+mlartifacts/
+
+# Comet
+.comet.config
+comet_ml/
+
+# ClearML
+clearml.conf
+clearml_cache/
+
+# Neptune
+.neptune/
+
+# Aim
+.aim/
+
+# DVC cache
+.dvc/cache/
+
+
+# ------------------------------------------------------------
+# 7. Datasets & Large Files
+# ------------------------------------------------------------
+
+# Dataset directories
+data/
+dataset/
+datasets/
+raw_data/
+processed_data/
+preprocessed_data/
+training_data/
+validation_data/
+test_data/
+
+# Common dataset formats
+*.csv
+*.tsv
+*.jsonl
+*.parquet
+*.arrow
+*.feather
+*.h5
+*.hdf5
+*.mat
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.tfrecord
+*.record
+*.lmdb
+
+# Compressed datasets
+*.zip
+*.tar
+*.gz
+*.tgz
+*.bz2
+*.xz
+*.7z
+*.rar
+
+# Images and videos (optional)
+# Uncomment if your repository should not contain media files.
+# *.jpg
+# *.jpeg
+# *.png
+# *.bmp
+# *.tiff
+# *.webp
+# *.mp4
+# *.avi
+# *.mov
+
+
+# ------------------------------------------------------------
+# 8. Hugging Face / Transformers
+# ------------------------------------------------------------
+
+# Model cache
+.cache/
+huggingface_cache/
+transformers_cache/
+
+# Hugging Face downloads
+models--*/
+datasets--*/
+modules--*/
+
+# Hugging Face local cache
+.huggingface/
+
+# Tokenizers
+tokenizer_cache/
+
+
+# ------------------------------------------------------------
+# 9. CUDA / GPU / Performance Profiling
+# ------------------------------------------------------------
+
+# CUDA cache
+.cuda_cache/
+
+# NVIDIA Nsight
+*.nsys-rep
+*.qdrep
+*.sqlite
+
+# Profiling
+profiler/
+profiling/
+torch_profiler/
+*.prof
+*.pt.trace.json
+
+# Triton
+.triton/
+__triton_cache__/
+
+
+# ------------------------------------------------------------
+# 10. Jupyter Notebook
+# ------------------------------------------------------------
+
+.ipynb_checkpoints/
+.profile_default/
+jupyter_runtime/
+.jupyter/
+
+# Jupyter temporary files
+*.ipynb~
+*.nbconvert.ipynb
+
+
+# ------------------------------------------------------------
+# 11. IDE & Editors
+# ------------------------------------------------------------
+
+# VS Code
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# PyCharm / IntelliJ
+.idea/
+*.iml
+
+# Vim
+*.swp
+*.swo
+*.swn
+*.un~
+
+# Emacs
+*~
+\#*\#
+
+# Sublime Text
+*.sublime-workspace
+
+
+# ------------------------------------------------------------
+# 12. Operating System
+# ------------------------------------------------------------
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.VolumeIcon.icns
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.directory
+
+
+# ------------------------------------------------------------
+# 13. Testing / Coverage / Type Checking
+# ------------------------------------------------------------
+
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.cache/
+hypothesis/
+coverage.xml
+
+# MyPy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyright
+.pyright/
+
+# Ruff
+.ruff_cache/
+
+# Pyre
+.pyre/
+
+
+# ------------------------------------------------------------
+# 14. Documentation Build
+# ------------------------------------------------------------
+
+docs/_build/
+site/
+_build/
+.sphinx/
+
+
+# ------------------------------------------------------------
+# 15. Security & Secrets
+# ------------------------------------------------------------
+
+# Environment variables
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Credentials
+secrets/
+credentials/
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Cloud credentials
+.aws/
+.azure/
+.gcloud/
+.kube/
+
+# API keys and local configs
+config.local.*
+settings.local.*
+secrets.yaml
+secrets.yml
+
+
+# ------------------------------------------------------------
+# 16. Temporary Files
+# ------------------------------------------------------------
+
+*.tmp
+*.temp
+*.bak
+*.old
+*.orig
+*.rej
+*.swp
+*.lock
+tmp/
+temp/
+.cache/
+
+
+# ------------------------------------------------------------
+# 17. Docker / Kubernetes Local Files
+# ------------------------------------------------------------
+
+.docker/
+docker-compose.override.yml
+*.pid
+
+
+# ------------------------------------------------------------
+# 18. Distributed / Large-Scale Training
+# ------------------------------------------------------------
+
+# DeepSpeed
+ds_config.local.json
+
+# Ray
+.ray/
+ray_results/
+
+# Horovod
+horovod_logs/
+
+# Megatron
+megatron_checkpoints/
+
+# Accelerate
+accelerate_config.yaml
+
+
+# ------------------------------------------------------------
+# 19. Miscellaneous
+# ------------------------------------------------------------
+
+*.DS_Store
+*.log.*
+nohup.out
+core
+core.*
+EOF
