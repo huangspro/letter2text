@@ -90,3 +90,37 @@ def process(text: str, noise_prob: float = 0.1) -> str:
             result.append(random_punctuation)
 
     return "".join(result)
+
+
+def random_split(text: str) -> list[str]:
+    """Randomly split a Chinese sentence into multiple segments.
+
+    Args:
+        text: Input Chinese sentence.
+
+    Returns:
+        A list of randomly segmented text.
+        The average segment length is approximately 3 characters.
+    """
+    if not text:
+        return []
+
+    # Determine the number of segments.
+    num_segments: int = max(1, round(len(text) / 3))
+
+    # Randomly select split positions.
+    positions: list[int] = sorted(
+        random.sample(
+            range(1, len(text)),
+            min(num_segments - 1, len(text) - 1),
+        )
+    )
+
+    # Split the sentence.
+    boundaries: list[int] = [0] + positions + [len(text)]
+
+    result: list[str] = [
+        text[boundaries[i] : boundaries[i + 1]] for i in range(len(boundaries) - 1)
+    ]
+
+    return result

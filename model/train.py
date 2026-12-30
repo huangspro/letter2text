@@ -16,10 +16,10 @@ from utils.config_loader import ConfigLoader
 
 
 PROJECT_ROOT: Path = Path(__file__).resolve().parents[1]
-CONFIG_PATH: Path = PROJECT_ROOT / "data" / "config_very_large.yaml"
+CONFIG_PATH: Path = PROJECT_ROOT / "data" / "config_very_small.yaml"
 DATASET_DIR: Path = PROJECT_ROOT / "data" / "dataset"
 MODEL_PATH: Path = PROJECT_ROOT / "data" / "models" / "model.pth"
-DATASET_PATHS: tuple[Path, Path] = (DATASET_DIR / "en.txt", DATASET_DIR / "cn.txt")
+DATASET_PATHS: tuple[Path] = (DATASET_DIR / "cn.txt",)
 DEVICE: torch.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
@@ -27,7 +27,8 @@ def build_dataset() -> TextDataset:
     """Load all configured text files."""
     dataset: TextDataset = TextDataset()
     for path in DATASET_PATHS:
-        dataset.load(str(path))
+        dataset.load(str(path), min_line=0, max_line=400000)
+    print(f"Loaded {len(dataset)} samples")
     return dataset
 
 
@@ -65,7 +66,16 @@ def run_epoch(
     total_loss: float = 0.0
 
     with torch.set_grad_enabled(training):
-        for sources, decoder_inputs, targets in loader:
+        progress = tqdm(
+            loader,
+            desc="Train" if training else "Test",
+            unit="batch",
+            leave=False,
+            position=1,
+            dynamic_ncols=True,
+        )
+
+        for sources, decoder_inputs, targets in progress:
             sources, decoder_inputs, targets = (
                 sources.to(DEVICE),
                 decoder_inputs.to(DEVICE),
@@ -83,6 +93,8 @@ def run_epoch(
                 optimizer.step()
 
             total_loss += loss.item()
+
+            progress.set_postfix(loss=f"{loss.item():.4f}")
 
     return total_loss / max(len(loader), 1)
 
@@ -129,8 +141,16 @@ def main() -> None:
         )
 
     model.eval()
-    sample = "xiaominghengaoxing"
-    print(f"Sample: {sample} -> {generate_text(model, sample)}")
+    test_samples = [
+        "zhebuenngchimawojuedexsgehwnhoxhia"
+    ]
+
+    print("\nTesting noisy pinyin:")
+    for sample in test_samples:
+        result = generate_text(model, sample)
+        print(f"Input:  {sample}")
+        print(f"Output: {result}")
+        print("-" * 60)
 
 
 if __name__ == "__main__":

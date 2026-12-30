@@ -16,18 +16,17 @@ class TextDataset(Dataset[tuple[str, str]]):
 
     def __init__(self) -> None:
         super().__init__()
-        self.sources: list[str] = []
         self.targets: list[str] = []
 
     def __len__(self) -> int:
         return len(self.targets)
 
     def __getitem__(self, index: int) -> tuple[str, str]:
-        return pinyin.process(self.sources[index]), self.targets[index]
+        return pinyin.process(self.targets[index]), self.targets[index]
 
-    def load(self, path: str) -> None:
+    def load(self, path: str, min_line: int = 0, max_line: int = 10000) -> None:
         """Load clean target lines and generate noisy input text."""
-
+        count: int = min_line
         with open(path, "r", encoding="utf-8") as file:
             line: str
             for line in file:
@@ -36,5 +35,8 @@ class TextDataset(Dataset[tuple[str, str]]):
                 if not sentence:
                     continue
 
-                self.sources.append(sentence)
                 self.targets.append(sentence)
+                self.targets.extend(pinyin.random_split(sentence))
+                count += 1
+                if count >= max_line:
+                    break
